@@ -1,0 +1,225 @@
+{
+  "name": "prodockit-authoring-assistant",
+  "displayName": "Prodockit Authoring Assistant",
+  "description": "GUI insert commands, live diagnostics, image paste-to-figure, and a parsed zensical serve panel for prodockit-template coursework reports.",
+  "version": "1.0.0",
+  "publisher": "TODO-REPLACE-WITH-YOUR-REGISTERED-PUBLISHER-ID",
+  "license": "MIT",
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#2C5E8A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TODO-YOUR-GITHUB-USERNAME/prodockit-authoring-assistant.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TODO-YOUR-GITHUB-USERNAME/prodockit-authoring-assistant/issues"
+  },
+  "homepage": "https://github.com/TODO-YOUR-GITHUB-USERNAME/prodockit-authoring-assistant#readme",
+  "keywords": [
+    "markdown",
+    "zensical",
+    "prodockit",
+    "citations",
+    "bibliography",
+    "documentation"
+  ],
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters",
+    "Snippets"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:markdown",
+    "workspaceContains:zensical.toml"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "prodockit-sidebar",
+          "title": "Prodockit",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "prodockit-sidebar": [
+        {
+          "id": "prodockit.sidebarView",
+          "name": "Authoring Assistant"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "prodockit.insertReference",
+        "title": "Prodockit: Insert Cross-Reference..."
+      },
+      {
+        "command": "prodockit.insertCitation",
+        "title": "Prodockit: Insert Citation..."
+      },
+      {
+        "command": "prodockit.insertGlossaryTerm",
+        "title": "Prodockit: Insert Glossary/Acronym Term..."
+      },
+      {
+        "command": "prodockit.insertImage",
+        "title": "Prodockit: Insert Image..."
+      },
+      {
+        "command": "prodockit.insertTable",
+        "title": "Prodockit: Insert Table..."
+      },
+      {
+        "command": "prodockit.insertNewPage",
+        "title": "Prodockit: Insert New Page..."
+      },
+      {
+        "command": "prodockit.startServe",
+        "title": "Prodockit: Start Preview (parsed output)"
+      },
+      {
+        "command": "prodockit.stopServe",
+        "title": "Prodockit: Stop Preview"
+      },
+      {
+        "command": "prodockit.rebuildIndex",
+        "title": "Prodockit: Rebuild Reference Index",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "prodockit.rebuildIndex",
+          "when": "view == prodockit.sidebarView",
+          "group": "navigation"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "prodockit.insertReference",
+          "when": "editorLangId == markdown",
+          "group": "prodockit@1"
+        },
+        {
+          "command": "prodockit.insertCitation",
+          "when": "editorLangId == markdown",
+          "group": "prodockit@2"
+        },
+        {
+          "command": "prodockit.insertGlossaryTerm",
+          "when": "editorLangId == markdown",
+          "group": "prodockit@3"
+        },
+        {
+          "command": "prodockit.insertImage",
+          "when": "editorLangId == markdown",
+          "group": "prodockit@4"
+        },
+        {
+          "command": "prodockit.insertTable",
+          "when": "editorLangId == markdown",
+          "group": "prodockit@5"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "prodockit.insertReference",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "prodockit.insertCitation",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "prodockit.insertGlossaryTerm",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "prodockit.insertImage",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "prodockit.insertTable",
+          "when": "editorLangId == markdown"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "prodockit.insertReference",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "editorTextFocus && editorLangId == markdown"
+      },
+      {
+        "command": "prodockit.insertCitation",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c",
+        "when": "editorTextFocus && editorLangId == markdown"
+      },
+      {
+        "command": "prodockit.insertGlossaryTerm",
+        "key": "ctrl+alt+g",
+        "mac": "cmd+alt+g",
+        "when": "editorTextFocus && editorLangId == markdown"
+      },
+      {
+        "command": "prodockit.insertImage",
+        "key": "ctrl+alt+i",
+        "mac": "cmd+alt+i",
+        "when": "editorTextFocus && editorLangId == markdown"
+      },
+      {
+        "command": "prodockit.insertTable",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t",
+        "when": "editorTextFocus && editorLangId == markdown"
+      }
+    ],
+    "configuration": {
+      "title": "Prodockit Authoring Assistant",
+      "properties": {
+        "prodockit.assetsDir": {
+          "type": "string",
+          "default": "docs/assets",
+          "description": "Workspace-relative folder new images are copied into."
+        },
+        "prodockit.serve.devAddr": {
+          "type": "string",
+          "default": "localhost:8000",
+          "description": "IP:PORT passed to `zensical serve -a`."
+        },
+        "prodockit.serve.openBrowser": {
+          "type": "boolean",
+          "default": false,
+          "description": "Pass -o to `zensical serve` to auto-open a browser tab."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit && node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "npm run compile && npx @vscode/vsce package --no-dependencies",
+    "publish": "npm run compile && npx @vscode/vsce publish --no-dependencies",
+    "test": "node --test --import tsx $(find test -name '*.test.ts')"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

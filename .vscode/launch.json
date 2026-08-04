@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Prodockit Authoring Assistant",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}",
+        // Points the Dev Host at a real prodockit-template checkout to
+        // exercise commands against actual content - adjust this path to
+        // wherever your own template clone lives.
+        "${workspaceFolder}/../zendoc-template-mz00982"
+      ],
+      "outFiles": ["${workspaceFolder}/dist/**/*.js"],
+      "preLaunchTask": "npm: watch"
+    }
+  ]
+}

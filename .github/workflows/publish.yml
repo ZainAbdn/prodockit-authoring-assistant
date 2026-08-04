@@ -1,0 +1,28 @@
+# Publishes to the VS Code Marketplace whenever a GitHub Release is
+# published. Requires a repo secret named VSCE_PAT - a Marketplace
+# Personal Access Token from your Azure DevOps organization (see
+# https://code.visualstudio.com/api/working-with-extensions/publishing-extension#get-a-personal-access-token),
+# added at Settings -> Secrets and variables -> Actions -> New repository
+# secret. Nothing here can create that token for you - it's tied to your
+# own Marketplace publisher account.
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run compile
+      - run: npm test
+      - run: npx @vscode/vsce publish --no-dependencies -p "$VSCE_PAT"
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
