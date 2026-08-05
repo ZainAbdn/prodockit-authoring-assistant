@@ -2,7 +2,7 @@
 
 A VS Code extension for [prodockit-template](https://github.com/buckwem/zendoc-template) coursework reports — turns the template's custom Markdown macros (`\ref{}`, `\cite{}`, `\gls{}`, figure/table captions, nav registration) into GUI pickers, live diagnostics, and hover previews instead of syntax you have to memorize.
 
-Install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=TODO-YOUR-PUBLISHER-ID.prodockit-authoring-assistant) (search "Prodockit Authoring Assistant"), or build/sideload it from source below.
+Install from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=ZainAbdn.prodockit-authoring-assistant) (search "Prodockit Authoring Assistant"), or build/sideload it from source below.
 
 > **Requires a prodockit-template workspace.** This extension is built around that template's specific conventions (`docs/` layout, `zensical.toml`'s `nav`, `.bib` files, `attr_list`-based glossary/acronym entries) — it activates on any Markdown file or a workspace containing `zensical.toml`, but most commands only do anything useful inside an actual prodockit-template project.
 
@@ -42,7 +42,7 @@ This repo's `zensical.toml` registers `prodockit.bibliography` (the `.bib`-file-
 
 ## Installing
 
-**From the Marketplace** (once published): Extensions view → search "Prodockit Authoring Assistant" → Install. Or via the command line: `code --install-extension TODO-YOUR-PUBLISHER-ID.prodockit-authoring-assistant`.
+**From the Marketplace** (once published): Extensions view → search "Prodockit Authoring Assistant" → Install. Or via the command line: `code --install-extension ZainAbdn.prodockit-authoring-assistant`.
 
 **From a `.vsix` build** (a release, or one you built yourself - see below):
 
@@ -59,7 +59,7 @@ Reload the window afterwards if VS Code doesn't prompt you to.
 Requires Node 22:
 
 ```bash
-git clone https://github.com/TODO-YOUR-GITHUB-USERNAME/prodockit-authoring-assistant.git
+git clone https://github.com/ZainAbdn/prodockit-authoring-assistant.git
 cd prodockit-authoring-assistant
 npm install
 npm run compile   # type-check + esbuild bundle to dist/

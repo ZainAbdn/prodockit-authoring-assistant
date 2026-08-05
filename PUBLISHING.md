@@ -14,12 +14,13 @@ git push -u origin main
 
 Find-and-replace these across the repo (they're deliberately obvious so nothing publishes silently with a wrong value):
 
-- `TODO-YOUR-GITHUB-USERNAME` — in `package.json` (`repository`/`bugs`/`homepage`) and `README.md`.
-- `TODO-REPLACE-WITH-YOUR-REGISTERED-PUBLISHER-ID` — in `package.json`'s `publisher` field (see step 3).
-- `TODO-YOUR-PUBLISHER-ID` — in `README.md`'s Marketplace link.
-- `TODO-YOUR-NAME` — in `LICENSE`'s copyright line.
+- `ZainAbdn` — in `package.json` (`repository`/`bugs`/`homepage`) and `README.md` (replaces `TODO-YOUR-GITHUB-USERNAME`).
+- `ZainAbdn` — in `package.json`'s `publisher` field (replaces `TODO-REPLACE-WITH-YOUR-REGISTERED-PUBLISHER-ID`).
+- `ZainAbdn` — in `README.md`'s Marketplace link (replaces `TODO-YOUR-PUBLISHER-ID`).
+- `Zain` — in `LICENSE`'s copyright line (replaces `TODO-YOUR-NAME`).
 
 ```bash
+# Verify no TODO- placeholders are left
 grep -rn "TODO-" --include="*.md" --include="*.json" .
 ```
 

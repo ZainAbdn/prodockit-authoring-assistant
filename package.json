@@ -3,7 +3,7 @@
   "displayName": "Prodockit Authoring Assistant",
   "description": "GUI insert commands, live diagnostics, image paste-to-figure, and a parsed zensical serve panel for prodockit-template coursework reports.",
   "version": "1.0.0",
-  "publisher": "TODO-REPLACE-WITH-YOUR-REGISTERED-PUBLISHER-ID",
+  "publisher": "ZainAbdn",
   "license": "MIT",
   "icon": "resources/icon.png",
   "galleryBanner": {
@@ -12,12 +12,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/TODO-YOUR-GITHUB-USERNAME/prodockit-authoring-assistant.git"
+    "url": "https://github.com/ZainAbdn/prodockit-authoring-assistant.git"
   },
   "bugs": {
-    "url": "https://github.com/TODO-YOUR-GITHUB-USERNAME/prodockit-authoring-assistant/issues"
+    "url": "https://github.com/ZainAbdn/prodockit-authoring-assistant/issues"
   },
-  "homepage": "https://github.com/TODO-YOUR-GITHUB-USERNAME/prodockit-authoring-assistant#readme",
+  "homepage": "https://github.com/ZainAbdn/prodockit-authoring-assistant#readme",
   "keywords": [
     "markdown",
     "zensical",
